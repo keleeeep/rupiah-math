@@ -1,11 +1,11 @@
-// hitung: Indonesian retail and pharmacy arithmetic, the same rules as the Go package.
+// rupiahmath: Indonesian retail and pharmacy arithmetic, the same rules as the Go package.
 // Amounts are whole rupiah (safe integers). Percentages are basis points (1100 = 11%).
 // Every result is rounded once, half away from zero.
 
 const BP = 10000n;
 
 function int(name, n) {
-  if (!Number.isSafeInteger(n)) throw new TypeError(`hitung: ${name} must be a safe integer, got ${n}`);
+  if (!Number.isSafeInteger(n)) throw new TypeError(`rupiahmath: ${name} must be a safe integer, got ${n}`);
   return BigInt(n);
 }
 
@@ -33,9 +33,9 @@ export function parseRupiah(text) {
   let neg = false;
   if (s.startsWith('-') || s.startsWith('−')) { neg = true; s = s.slice(1).trim(); }
   if (s.slice(0, 2).toLowerCase() === 'rp') s = s.slice(2).trim();
-  if (!/^(\d{1,3}(\.\d{3})+|\d+)$/.test(s)) throw new RangeError(`hitung: not a rupiah amount: ${text}`);
+  if (!/^(\d{1,3}(\.\d{3})+|\d+)$/.test(s)) throw new RangeError(`rupiahmath: not a rupiah amount: ${text}`);
   const n = Number(s.replace(/\./g, ''));
-  if (!Number.isSafeInteger(n)) throw new RangeError(`hitung: amount too large: ${text}`);
+  if (!Number.isSafeInteger(n)) throw new RangeError(`rupiahmath: amount too large: ${text}`);
   return neg ? -n : n;
 }
 

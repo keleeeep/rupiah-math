@@ -1,3 +1,3 @@
-module github.com/keleeeep/hitung
+module github.com/keleeeep/rupiah-math
 
 go 1.22

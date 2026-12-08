@@ -1,4 +1,4 @@
-package hitung
+package rupiahmath
 
 // PPNMode says how a price relates to PPN (Pajak Pertambahan Nilai).
 type PPNMode int

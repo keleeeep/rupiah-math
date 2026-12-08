@@ -1,4 +1,4 @@
-// Package hitung does the money and stock arithmetic that Indonesian retail
+// Package rupiahmath does the money and stock arithmetic that Indonesian retail
 // and pharmacy software needs: rupiah formatting, PPN, stacked discounts,
 // supplier invoice totals, landed cost per line, promos, moving-average cost,
 // first-expiry-first-out picking and reorder points.
@@ -10,4 +10,4 @@
 //
 // The JavaScript package in js/ has the same functions and passes the same
 // test vectors (testdata/vectors.json).
-package hitung
+package rupiahmath

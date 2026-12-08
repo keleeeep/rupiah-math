@@ -1,4 +1,4 @@
-package hitung
+package rupiahmath
 
 // PromoKind is the type of a selling promo.
 type PromoKind int

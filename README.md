@@ -1,9 +1,9 @@
-# hitung
+# rupiah-math
 
-[![ci](https://github.com/keleeeep/hitung/actions/workflows/ci.yml/badge.svg)](https://github.com/keleeeep/hitung/actions/workflows/ci.yml)
-[![Go Reference](https://pkg.go.dev/badge/github.com/keleeeep/hitung.svg)](https://pkg.go.dev/github.com/keleeeep/hitung)
+[![ci](https://github.com/keleeeep/rupiah-math/actions/workflows/ci.yml/badge.svg)](https://github.com/keleeeep/rupiah-math/actions/workflows/ci.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/keleeeep/rupiah-math.svg)](https://pkg.go.dev/github.com/keleeeep/rupiah-math)
 
-Money and stock arithmetic for Indonesian retail and pharmacy software, in Go and JavaScript. *Hitung* means "calculate".
+Money and stock arithmetic for Indonesian retail and pharmacy software, in Go and JavaScript.
 
 - **Rupiah**: format and parse `Rp 1.234.567`.
 - **PPN**: add tax on top of a price, or split it out of a price that includes it.
@@ -19,31 +19,31 @@ Amounts are whole rupiah in integers, and percentages are basis points (`1100` =
 ## Go
 
 ```sh
-go get github.com/keleeeep/hitung
+go get github.com/keleeeep/rupiah-math
 ```
 
 ```go
-inv := hitung.Invoice{
-	Lines: []hitung.Line{
+inv := rupiahmath.Invoice{
+	Lines: []rupiahmath.Line{
 		{Qty: 24, Price: 9600, DiscBP: 500}, // 5% off this line
 		{Qty: 10, Price: 3800},
 	},
 	DiscBP: 300,              // 3% off the whole invoice
-	Mode:   hitung.Exclusive, // prices exclude PPN
+	Mode:   rupiahmath.Exclusive, // prices exclude PPN
 	RateBP: 1100,             // 11%
 }
 t := inv.Totals()
-fmt.Println(hitung.Rupiah(t.Total)) // Rp 276.583
+fmt.Println(rupiahmath.Rupiah(t.Total)) // Rp 276.583
 
 // Not registered for PPN (non-PKP): the tax is part of what each line cost.
 costs := inv.LandedCosts(false) // [235668 40915]
 
 // Selling: buy 1 get 1 free.
-p := hitung.Price(5000, 3, hitung.Promo{Kind: hitung.BuyXGetY, Buy: 1, Get: 1})
+p := rupiahmath.Price(5000, 3, rupiahmath.Promo{Kind: rupiahmath.BuyXGetY, Buy: 1, Get: 1})
 // p.Net == 10000, p.Free == 1
 
 // FEFO: the expired batch is skipped.
-picks, short := hitung.PickFEFO(batches, 10, time.Now())
+picks, short := rupiahmath.PickFEFO(batches, 10, time.Now())
 ```
 
 ## JavaScript
@@ -51,7 +51,7 @@ picks, short := hitung.PickFEFO(batches, 10, time.Now())
 No dependencies, ES modules, Node 18+ and browsers.
 
 ```js
-import { invoiceTotals, landedCosts, price, pickFEFO, rupiah } from '@keleeeep/hitung';
+import { invoiceTotals, landedCosts, price, pickFEFO, rupiah } from '@keleeeep/rupiah-math';
 
 const inv = {
   lines: [{ qty: 24, price: 9600, discBP: 500 }, { qty: 10, price: 3800, discBP: 0 }],

@@ -1,4 +1,4 @@
-package hitung
+package rupiahmath
 
 import (
 	"errors"
@@ -30,7 +30,7 @@ func Rupiah(n int64) string {
 }
 
 // ErrNotRupiah is returned by ParseRupiah for text that is not a whole rupiah amount.
-var ErrNotRupiah = errors.New("hitung: not a rupiah amount")
+var ErrNotRupiah = errors.New("rupiahmath: not a rupiah amount")
 
 // ParseRupiah reads an amount typed or printed in Indonesian style.
 // It accepts "Rp 1.234.567", "Rp1.234.567", "1.234.567", "1234567" and a

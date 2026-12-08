@@ -1,4 +1,4 @@
-package hitung
+package rupiahmath
 
 import "math/big"
 
